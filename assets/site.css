@@ -99,7 +99,8 @@ body[dir=ltr] .crumbs li+li::before{content:"›"}
 /* layout */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;padding-block:40px 56px}
 @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
-.single{padding-block:40px 56px;max-width:880px}
+.single{padding-block:40px 56px}
+.single>*{max-width:800px}
 
 /* sidebar */
 .sidebar{display:flex;flex-direction:column;gap:20px}
@@ -117,8 +118,10 @@ body[dir=ltr] .crumbs li+li::before{content:"›"}
 .prose h2{font-size:24px;line-height:1.4;margin:40px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
 .prose h2:first-child{margin-top:0}
 .prose h3{font-size:19px;margin:28px 0 8px;color:var(--teal)}
-.prose p,.prose li{max-width:75ch}
-.prose ul,.prose ol{padding-inline-start:1.4em}
+.prose{overflow-wrap:break-word}
+@media (min-width:721px){.prose p,.prose li:not(.person),.block>p,.issue p{text-align:justify}body[dir=ltr] .prose{hyphens:auto}}
+.prose ul{padding-inline-start:1.4em}
+.prose ol{padding-inline-start:2em}
 .prose li{margin-bottom:6px}
 .prose ul.people,.prose ul.scope{padding:0}
 .prose li::marker{color:var(--teal)}
@@ -149,12 +152,13 @@ th{background:var(--mist);font-weight:600}
 .status{display:inline-block;font-size:13.5px;font-weight:600;color:var(--teal);border:1px solid var(--teal);border-radius:99px;padding:1px 12px;margin-bottom:10px}
 
 /* board */
-.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.people{display:grid;gap:14px;margin:0;padding:0;list-style:none}
 .person{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
 .avatar{flex:none;width:48px;height:48px;border-radius:50%;background:var(--mist);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--teal)}
 .person .role{display:block;font-size:13.5px;color:var(--teal);font-weight:600}
-.person .name{display:block;font-weight:700;overflow-wrap:anywhere}
+.person .name{display:block;font-weight:700;font-size:18px;line-height:1.6;text-wrap:balance}
 .person .aff{display:block;font-size:14.5px;color:var(--slate)}
+.person .aff a{display:inline-block;white-space:nowrap}
 .person.vacant{border-style:dashed;background:var(--mist)}
 .person.vacant .name{font-weight:400;color:var(--slate)}
 
