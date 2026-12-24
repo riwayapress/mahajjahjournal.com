@@ -54,6 +54,7 @@ body[dir=rtl] .brand-en{text-align:right}
 .mainnav details ul{position:absolute;inset-inline-start:0;top:100%;min-width:240px;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius);box-shadow:0 12px 24px rgba(11,31,51,.12)}
 .mainnav details ul a{color:var(--ink);font-weight:400}
 .mainnav details ul a:hover{background:var(--mist);color:var(--teal)}
+.mainnav .menu{display:none}
 .mainnav .cta{margin-inline-start:auto}
 .mainnav .cta a{background:var(--ink)}
 .mainnav .cta a:hover{background:#06121F}
@@ -179,10 +180,22 @@ th{background:var(--mist);font-weight:600}
 @media (max-width:720px){
   .masthead .tagline{display:none}
   .masthead img{width:52px;height:52px}
+  .topbar li:has([href^="mailto:"]){display:none}
+  .masthead .wrap{padding-block:12px}
+  .masthead a.brand{gap:12px}
+  .brand-name{font-size:18px}
   .mainnav .wrap>ul{display:grid;grid-template-columns:1fr 1fr}
   .mainnav .wrap>ul>li:has(details){grid-column:1/-1}
   .mainnav details ul{display:flex;flex-direction:column}
-  .mainnav .cta{margin-inline-start:0}
+  /* links sit behind the menu button (<details> toggles the list after it); Submit stays on the bar */
+  .mainnav .wrap{position:relative}
+  .mainnav .menu{display:block}
+  .mainnav .menu summary{display:inline-block;padding-inline:0 16px}
+  .mainnav .menu[open] summary{background:none}
+  .mainnav .menu summary::after{content:none}
+  .mainnav .menu summary::before{content:"";display:inline-block;width:18px;height:12px;margin-inline-end:10px;border-block:2px solid currentColor;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
+  .mainnav .menu:not([open])~ul>li:not(.cta){display:none}
+  .mainnav .cta{position:absolute;top:0;inset-inline-end:20px}
   .mainnav details ul{position:static;box-shadow:none;border:0;border-radius:0;background:var(--teal-dark)}
   .mainnav details ul a{color:var(--white);padding-inline-start:32px}
   .mainnav details ul a:hover{background:var(--ink);color:var(--white)}
