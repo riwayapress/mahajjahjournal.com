@@ -137,6 +137,7 @@ body[dir=ltr] .crumbs li+li::before{content:"›"}
 table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15.5px}
 caption{text-align:start;font-weight:600;margin-bottom:8px}
 th,td{border:1px solid var(--line);padding:10px 12px;text-align:start;vertical-align:top}
+@media (max-width:480px){table{font-size:14px}th,td{padding:8px 6px}}
 th{background:var(--mist);font-weight:600}
 .table-wrap{overflow-x:auto}
 
@@ -159,6 +160,7 @@ th{background:var(--mist);font-weight:600}
 .person .name{display:block;font-weight:700;font-size:18px;line-height:1.6;text-wrap:balance}
 .person .aff{display:block;font-size:14.5px;color:var(--slate)}
 .person .aff a{display:inline-block;white-space:nowrap}
+@media (max-width:359px){.person .aff a{white-space:normal}}
 .person.vacant{border-style:dashed;background:var(--mist)}
 .person.vacant .name{font-weight:400;color:var(--slate)}
 
